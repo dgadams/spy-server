@@ -86,5 +86,9 @@ COPY --from=build /out/ /
 ENV LD_LIBRARY_PATH=/usr/local/lib
 EXPOSE 5555
 USER nobody
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+  CMD echo -n | nc -w1 127.0.0.1 5555 || exit 1
+
 WORKDIR /spy
 CMD ["/spy/spyserver", "/spy/spyserver.config"]
